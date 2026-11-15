@@ -18,6 +18,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class BankServiceImpl implements BankService {
     private final BankRepository bankRepository;
+    private final JwtTokenUtil jwtTokenUtil;
+
 
     private final AccountRepository accountRepository;
 
@@ -46,7 +48,7 @@ public class BankServiceImpl implements BankService {
         if (userDetails1 != null) {
             boolean isPasswordCorrect = userDetails1.getPassword().equals(loginRequest.getPassword());
             if (isPasswordCorrect) {
-                return new CommonResponse(HttpStatus.OK.value(), JwtTokenUtil.generateToken(loginRequest.getUserId(), loginRequest.getPassword()), "");
+                return new CommonResponse(HttpStatus.OK.value(), jwtTokenUtil.generateToken(loginRequest.getUserId(), loginRequest.getPassword()), "");
             } else {
                 return new CommonResponse(HttpStatus.UNAUTHORIZED.value(), null, "Invalid password");
             }

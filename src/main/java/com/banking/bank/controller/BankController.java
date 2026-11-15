@@ -12,10 +12,11 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
-
 public class BankController {
     private final BankService bankService;
     private final BankRepository bankRepository;
+    private final JwtTokenUtil jwtTokenUtil;
+
 
 
     @PostMapping(path = "/registeruserdetails")
@@ -80,7 +81,7 @@ public class BankController {
 
         boolean check;
         try {
-            check = JwtTokenUtil.verify(authorization, bankRepository, accountNo);
+            check = jwtTokenUtil.verify(authorization, bankRepository, accountNo);
         } catch (Exception e) {
             check = false;
         }
